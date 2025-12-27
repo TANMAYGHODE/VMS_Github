@@ -1,0 +1,195 @@
+{
+  "customer": {
+    "customer_name": "AxxaTech",
+    "customer_project": "vehicle_inspection"
+  },
+  "logging": {
+    "debug": 1,
+    "console_log_level": "debug",
+    "file_log_level": "debug",
+    "perf_log_level": "debug",
+    "log_filename": "logs/Nagare.log",
+    "perf_log_filename": "logs/Nagare-performance.csv"
+  }, 
+  "machine": {
+    "machine_type": "Miyake",
+    "alarm_register":100,
+    "num_violation_for_alarm":4,
+    "plc_communication_mode": ["client"],
+    "network_config": {
+      "client": {
+        "ip_address": "192.168.5.150",
+        "port": 502
+      }
+    }
+  },
+  "software": {
+    "trition_inference_server": {
+      "ip_address": ["localhost"],
+      "port": [8501]
+    },
+    "UI": {
+      "ip_address": "http://nagare_ui_server",
+      "port": 3001
+    }
+  },
+  "persist_engine": {
+    "database": {
+      "name": "jidoka",
+      "ip_address": "nagare_db",
+      "port": 27017
+    },
+    "image": {
+      "location": "output/",
+      "file_format": "jpeg",
+      "lifetime_days": 10
+    },
+    "video": {
+      "location": "output/",
+      "file_format": "mp4",
+      "codec": "H264",
+      "lifetime_days": 10
+    }
+  },
+  "sources": {
+    "num_source": 1,
+    "list": [
+      {
+        "source_id": 1,
+        "station_id": 1,
+        "line_id": 1,
+        "source_mfg": "HikVision",
+        "serial_number": "24691862",
+        "type": "RTSP",
+        "URI" : "file:///app/test_data/sample_720p.h264",
+        "image_size": [1920, 1000],
+        "frame_rate_fps" : 25,
+        "mock_source_path" : "rtsp://admin:Admin%401962@192.168.0.101/Streaming/Channels/101"
+      },
+      {
+        "source_id": 2,
+        "station_id": 2,
+        "line_id": 1,
+        "source_mfg": "HikVision",
+        "serial_number": "24691862",
+        "type": "RTSP",
+        "URI" : "file:///jidoka/testdata/demo_13.mp4",
+        "image_size": [1920, 1000],
+        "frame_rate_fps" : 25,
+        "mock_source_path" : "rtsp://admin:jidoka123@192.168.5.64:554/cam/realmonitor?channel=1&subtype=0"
+      }
+    ]
+  },
+  "sink": {
+    "num_sink" : 1,
+    "CODEC":"H265",
+    "udp_multicast_address":"224.224.255.255",
+    "udp_port_index":5400,
+    "sink_elements" : {
+      "use_rtsp_sink":1
+    },
+    "list" : [
+      {
+        "sink_id" : 1,
+        "source_id_mapping" : 1,
+        "sink_type" : "RTSP",
+        "RTSP_url" : "rtsp://nagare_videostream:8554/ds-test-0"
+      },
+      {
+        "sink_id" : 2,
+        "source_id_mapping" : 2,
+        "sink_type" : "RTSP",
+        "RTSP_url" : "rtsp://admin:jidoka123@192.168.5.64:554/cam/realmonitor?channel=1&subtype=0"
+      }
+    ]
+  },
+  "videostream_pipeline": {
+    "pipeline_type" : "ppe_2stageOD_tracker_analytics",
+    "pipeline_elements" : {"apply_primary_tracker":0,
+      "apply_secondary_inferece":0,
+      "apply_secondary_tracker":0
+    },
+    "class_threshold":
+    {
+      "1": 0.5,
+      "2": 0.5,
+      "3": 0.5,
+      "4": 0.5,
+      "default": 0.5
+    },
+    "nvurisrcbin":{
+      "file-loop":1,
+      "cudadec-memtype": 0,
+      "smart-record":2,
+      "smart-rec-default-duration":5
+    },
+    "streammux" : {
+      "batch_size" : 1,
+      "width": 1280, 
+      "height":720,
+      "batched_push_timeout":4000000
+    },
+    "pgie" : {
+      "dstest1_pgie_config": "config_infer_primary_peoplenet.txt",
+      "config_triton_primary_python_backend_model":"config_triton_primary_python_backend_model.txt"
+    },
+    "nvanalytics" : {
+      "config_nvdsanalytics":"config_nvdsanalytics.txt"
+    },
+    "sgie" : {
+      "dstest1_sgie_config":"nvinfer_config.txt",
+      "config_triton_grpc_infer_tfodapi_model":"config_triton_grpc_infer_tfodapi_model.txt"
+    },
+    "nvdsanalytics_sgie1" : {
+      "config_nvdsanalytics_sgie1":"config_nvdsanalytics_sgie1.txt"
+    },
+    "filesink" : {
+      "encoder_bitrate":2000000,
+      "sink_sync":0,
+      "sink_async":0,
+      "sink_qos":0
+    },
+    "rtspsink" : {
+      "sink_sync":1,
+      "sink_async":0
+    },
+    "tracker": {
+      "tracker_config_file_path" : "config/...."
+    }
+  },
+  "mocking": {
+    "mock_source": "mock_no",
+    "mock_db": 0,
+    "mock_recording":1,
+    "mock_persist": "mock_no",
+    "mock_plc": 1,
+    "every_frame_insert_into_db":0,
+    "save_low_confidence_image":0
+  },
+  "decision_engine" : {
+    "save_every_frame_metadata" : "no",
+    "global_stream_disposition" : {
+      "preprocessing": [],
+      "postprocessing" : [],
+      "class_definitions" : []
+    },
+    "stream_wise_disposition" : [
+      {
+        "source_id": [1],
+        "processing": [
+          {
+            "module": "object_detection",
+            "preprocessing": [
+              {
+                "preproc_module": "resize",
+                "resize_dims": [300, 300]
+              }],
+            "postprocessing" : [],
+            "class_definitions" : []
+          }
+        ]
+
+      }
+    ]
+  }
+}

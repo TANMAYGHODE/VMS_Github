@@ -1,0 +1,42 @@
+{
+  "customer_name": "NagareTest",
+  "project_mount_path": "/jidoka_build/Binary/",
+  "project_storage_location": "NagareTest/",
+  "docker_environment": {
+    "ui_client": "jidoka/kompass_ui_client_env_12:202311-dev",
+    "ui_server": "jidoka/kompass_ui_server_env_14:202311-dev",
+    "video_stream": "jidoka/videostream:6.2-202401",
+    "mongodb": "mongo:4.4.5"
+  },
+  "serving_details": {
+    "serving_docker_image": "",
+    "serving_docker_ver": ""
+  },
+  "pyarmor_setup": "true",
+  "jt.devops": "master",
+  "jt.prod.video": "8e20703f37ea62c1bad4a0faf6b9f319863a176f",
+  "jt_customer_repo_name": "jt.cust.DemoMAAVideo",
+  "jt.prod.ui": "14429c93f36de5eed33e8d2ff8fd85c1d9218491",
+  "jt_customer_repo_git_address": "master",
+  "jt_customer_repo_options": {
+    "db_cust_repo_commit": "master",
+    "nagare_config_cust_repo_commit": "master",
+    "testdata_cust_repo_commit": "master",
+    "models_cust_repo_commit": "master",
+    "customer_specific_code_commit": "master"
+  },
+  "testdata_folder": "testdata",
+  "models_folder": "models_object_detection",
+  "models": [
+    {
+      "model_name": "people_net",
+      "model_version": "v1.0.0",
+      "model_type": "object_detection_nvidia_tao"
+    },
+    {
+      "model_name": "yolo_sample",
+      "model_version": "v1.0.0",
+      "model_type": "object_detection_nvidia_tao"
+    }
+  ]
+}

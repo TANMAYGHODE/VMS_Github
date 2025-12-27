@@ -1,0 +1,153 @@
+/* ========================================
+   NAVBAR – ENTERPRISE LAYOUT (CLEAN)
+======================================== */
+
+.navbar {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-light);
+  position: sticky;
+  top: 0;
+  z-index: 2000;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+/* ======================
+   LEFT – BRAND
+====================== */
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 220px;
+  user-select: none;
+}
+
+.logo-icon {
+  display: flex;
+  align-items: center;
+  margin-right: 14px;   /* slightly more breathing space */
+}
+
+.logo-image {
+  height: 52px;        /* ⬅️ bigger, navbar-friendly */
+  width: auto;
+  object-fit: contain;
+}
+
+
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.logo-tagline {
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.4px;
+}
+
+/* ======================
+   CENTER – NAV LINKS
+====================== */
+.navbar-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+.navbar-center a {
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 6px 10px;
+  border-radius: 6px;
+  position: relative;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.navbar-center a:hover {
+  background: #e8ecf2;
+  transform: translateY(-1px);
+}
+
+.navbar-center a.active::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 8px;
+  right: 8px;
+  height: 2px;
+  background: var(--primary);
+  border-radius: 2px;
+}
+
+/* ======================
+   RIGHT – ACTIONS
+====================== */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* THEME TOGGLE */
+.theme-toggle {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+  background: #eaeaea;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-1px);
+}
+
+/* LOGOUT */
+.logout-button {
+  padding: 6px 12px;
+  background: var(--danger);
+  border: none;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.logout-button:hover {
+  background: var(--danger-hover);
+}
+
+/* ======================
+   DARK MODE
+====================== */
+body.dark .navbar {
+  background: #1f1f1f;
+  border-bottom-color: #333;
+}
+
+body.dark .navbar-center a {
+  color: #eee;
+}
+
+body.dark .navbar-center a.active::after {
+  background: #90caf9;
+}
+
+body.dark .logo-tagline {
+  color: #aaa;
+}

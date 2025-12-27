@@ -1,0 +1,31 @@
+/* ========================================
+   DARK MODE
+======================================== */
+body.dark {
+  background-color: #1e1e1e;
+  color: #eee;
+}
+
+body.dark .navbar {
+  background: #222;
+  border-bottom-color: #444;
+}
+
+body.dark .main-content,
+body.dark .sidebar {
+  background-color: #1e1e1e;
+}
+
+body.dark .image-item,
+body.dark .stream-box-clean,
+body.dark .modal-content {
+  background-color: #2b2b2b;
+  color: #eee;
+}
+
+body.dark input,
+body.dark select {
+  background: #333;
+  border-color: #555;
+  color: #ddd;
+}

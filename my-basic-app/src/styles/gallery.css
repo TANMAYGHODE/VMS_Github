@@ -1,0 +1,168 @@
+/* ========================================
+   GALLERY – ENTERPRISE POLISH (UPDATED)
+======================================== */
+
+/* PAGE CONTAINER */
+.gallery-container {
+  padding: 28px;
+}
+
+/* MAIN CARD */
+.gallery-card {
+  background: var(--card-bg, #ffffff);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.06);
+}
+
+/* HEADER */
+.gallery-header {
+  margin-bottom: 20px;
+}
+
+.gallery-header h2 {
+  font-size: 1.7rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.gallery-header p {
+  font-size: 0.9rem;
+  color: var(--text-muted, #666);
+}
+
+/* FILTER PANEL */
+.filters {
+  background: rgba(0, 0, 0, 0.04);
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 22px;
+}
+
+/* FILTER GRID */
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+/* FILTER FIELDS */
+.form-group label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 0.85rem;
+}
+
+/* FILTER ACTIONS */
+.filter-actions {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* TABLE WRAPPER */
+.gallery-table-wrapper {
+  overflow-x: auto;
+}
+
+/* TABLE */
+.gallery-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* TABLE HEADER */
+.gallery-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--card-bg, #ffffff);
+  z-index: 2;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 10px;
+  border-bottom: 2px solid #ddd;
+}
+
+/* TABLE CELLS */
+.gallery-table td {
+  font-size: 0.85rem;
+  padding: 10px;
+  vertical-align: middle;
+  border-bottom: 1px solid #eee;
+}
+
+/* ROW HOVER */
+.gallery-table tbody tr:hover {
+  background: rgba(25, 118, 210, 0.06);
+}
+
+/* IMAGE */
+.gallery-img {
+  width: 110px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* VERIFIED ICON ALIGNMENT */
+.gallery-table td:last-child {
+  text-align: center;
+  font-size: 1rem;
+}
+
+/* DARK MODE */
+body.dark .gallery-card {
+  background: #121212;
+}
+
+body.dark .filters {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+body.dark .gallery-header p {
+  color: #bbb;
+}
+
+body.dark .gallery-table thead th {
+  background: #121212;
+  border-bottom-color: #333;
+}
+
+body.dark .gallery-table td {
+  border-bottom-color: #222;
+}
+
+body.dark .gallery-table tbody tr:hover {
+  background: rgba(144, 202, 249, 0.08);
+}
+
+/* ========================================
+   PRIMARY ACTION BUTTON (GALLERY)
+   – Matches Login Button
+======================================== */
+
+.btn-orange {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-orange:hover {
+  background: var(--primary-hover);
+}

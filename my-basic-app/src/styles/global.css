@@ -1,0 +1,28 @@
+/* ========================================
+   GLOBAL RESET + TYPOGRAPHY
+======================================== */
+
+:root {
+  --primary: #1976d2;
+  --primary-hover: #125aa7;
+  --danger: #e53935;
+  --danger-hover: #c62828;
+  --success: #2e7d32;
+  --bg-main: #f4f6f8;
+  --bg-card: #ffffff;
+  --bg-sidebar: #f1f3f6;
+  --text-main: #333;
+  --text-muted: #6b7280;
+  --border-light: #ddd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif; /* 🔥 RESTORES FONT */
+  background-color: var(--bg-main);
+  color: var(--text-main);
+}
